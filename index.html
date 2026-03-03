@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="zh-Hans">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>健身打卡日历</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="app">
+      <header class="topbar">
+        <div class="brand">
+          <div class="brand__dot" aria-hidden="true"></div>
+          <div class="brand__text">
+            <div class="brand__title">健身打卡日历</div>
+            <div class="brand__sub">点日期选择训练计划 · 自动统计频次</div>
+          </div>
+        </div>
+
+        <div class="topbar__actions">
+          <button class="btn btn--ghost" id="todayBtn" type="button">回到今天</button>
+          <button class="btn btn--danger" id="clearMonthBtn" type="button">清空本月</button>
+        </div>
+      </header>
+
+      <main class="grid">
+        <section class="panel calendar" aria-label="日历">
+          <div class="calendar__header">
+            <div class="monthNav">
+              <button class="iconBtn" id="prevMonthBtn" type="button" aria-label="上个月">
+                <span aria-hidden="true">‹</span>
+              </button>
+              <div class="monthTitle" id="monthTitle"></div>
+              <button class="iconBtn" id="nextMonthBtn" type="button" aria-label="下个月">
+                <span aria-hidden="true">›</span>
+              </button>
+            </div>
+
+            <div class="calendar__legend" aria-label="训练计划图例" id="legend"></div>
+          </div>
+
+          <div class="calendar__weekdays" role="row">
+            <div class="weekday">一</div>
+            <div class="weekday">二</div>
+            <div class="weekday">三</div>
+            <div class="weekday">四</div>
+            <div class="weekday">五</div>
+            <div class="weekday">六</div>
+            <div class="weekday weekday--sun">日</div>
+          </div>
+
+          <div class="calendar__days" id="daysGrid" role="grid" aria-label="日期网格"></div>
+        </section>
+
+        <aside class="panel stats" aria-label="频次统计">
+          <div class="stats__header">
+            <div class="panelTitle">频次统计</div>
+            <div class="segmented" role="tablist" aria-label="统计范围">
+              <button class="segmented__btn is-active" id="scopeMonthBtn" type="button" role="tab">
+                本月
+              </button>
+              <button class="segmented__btn" id="scopeAllBtn" type="button" role="tab">全部</button>
+            </div>
+          </div>
+
+          <div class="stats__summary" id="statsSummary"></div>
+          <div class="stats__list" id="statsList" role="list"></div>
+
+          <div class="divider"></div>
+
+          <div class="panelTitle panelTitle--sm">今日（快速入口）</div>
+          <div class="todayCard" id="todayCard"></div>
+        </aside>
+      </main>
+
+      <footer class="footer">
+        <div class="footer__hint">
+          提示：同一天可选择多个计划；再次点击可取消。数据保存在本机浏览器中。
+        </div>
+      </footer>
+    </div>
+
+    <dialog class="modal" id="planModal" aria-label="选择训练计划">
+      <form method="dialog" class="modal__card">
+        <div class="modal__header">
+          <div>
+            <div class="modal__title">选择训练计划</div>
+            <div class="modal__subtitle" id="modalSubtitle"></div>
+          </div>
+          <button class="iconBtn" value="cancel" aria-label="关闭" type="submit">
+            <span aria-hidden="true">×</span>
+          </button>
+        </div>
+
+        <div class="planGrid" id="planGrid" role="list"></div>
+
+        <div class="modal__footer">
+          <div class="modal__note" id="modalNote"></div>
+          <div class="modal__actions">
+            <button class="btn btn--ghost" id="clearDayBtn" type="button">清空当天</button>
+            <button class="btn btn--primary" value="ok" type="submit">完成</button>
+          </div>
+        </div>
+      </form>
+    </dialog>
+
+    <script src="./app.js"></script>
+  </body>
+</html>
